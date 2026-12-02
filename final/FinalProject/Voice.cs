@@ -7,7 +7,7 @@ public abstract class Voice()
     protected double[] _waveform;
     protected double _volume;
 
-    public Voice(Envelope envelope, string name, double waveform=[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], double volume=1)
+    public Voice(Envelope envelope, string name, double[] waveform = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], double volume = 1)
     {
         _envelope = envelope;
         _name = name;
