@@ -1,6 +1,6 @@
 using System;
 
-public class Trigger()
+public class Trigger
 {
     private List<Voice> _voices;
 
@@ -19,5 +19,20 @@ public class Trigger()
         {
             return false;
         }
+    }
+
+    public void RemoveVoice(int index)
+    {
+        _voices.RemoveAt(index);
+    }
+
+    public void AddVoice(Voice voice)
+    {
+        _voices.Add(voice)
+    }
+
+    public double[] Synthesize(int totalSamples)
+    {
+
     }
 }
