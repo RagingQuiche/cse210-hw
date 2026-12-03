@@ -14,16 +14,17 @@ public class Sequencer
     public int GetSamplesPerStep(int sampleRate)
     {
         double secondsPerBeat = 60 / _bpm;
-        int totalSamples = int.Parse(secondsPerBeat * sampleRate);
+        int totalSamples = (int)(secondsPerBeat * sampleRate);
         return totalSamples;
     }
 
-    public double[] RenderSequence()
+    public double[] RenderSequence(int sequenceLength)
     {
-        double[] totalWaveform = new double[]();
+        double[] totalWaveform = new double[sequenceLength];
         foreach (Trigger trigger in _sequence)
         {
-            totalWaveform.Add(trigger.Synthesize(NEEDS WORK));  //TODO
+            totalWaveform = [];  //TODO
         }
+        return totalWaveform;
     }
 }

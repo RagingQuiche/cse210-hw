@@ -1,11 +1,20 @@
 using System;
 
-public abstract class MelodicVoice() : Voice
+public abstract class MelodicVoice : Voice
 {
-    private double _frequency;
-
-    public MelodicVoice(Envelope envelope, string name, double[] waveform, double volume, double frequency) : base (envelope, name, waveform, volume)
+    private bool _heldNote;
+    private bool _holdNote;
+    public MelodicVoice(bool heldNote, bool holdNote, Envelope envelope, string name, double frequency, double volume, double[] waveform) : base (envelope, name, frequency, volume, waveform)
     {
-        _frequency = frequency;
+        _heldNote = heldNote;
+        _holdNote = holdNote;
+        if (waveform == null)
+        {
+            _waveform = [1,0,0,0,0,0,0,0,0,0,0,0];
+        }
+        else
+        {
+            _waveform = waveform;
+        }
     }
 }
