@@ -18,6 +18,7 @@ public abstract class PercussiveVoice : Voice
 
     public override double[] GenerateSamples(int totalSamples)
     {
-        //TODO
+        double[] placehold = new double[44100];
+        return placehold;       //TODO
     }
 }
