@@ -3,24 +3,29 @@ using System;
 public class Sequencer
 {
     private int _bpm;
+    private int _steps;
+    private int _totalSamples;
+    private double _masterVolume;
     private Trigger[] _sequence;
 
-    public Sequencer(int bpm, Trigger[] sequence)
+    public Sequencer(int bpm, int _steps=16, int _totalSamples=0, double masterVolume=1.0)
     {
         _bpm = bpm;
-        _sequence = sequence;
+        _steps = steps;
+        _totalSamples = totalSamples;
+        _masterVolume = masterVolume;
+        _sequence = new Trigger[_steps];
     }
 
-    public int GetSamplesPerStep(int sampleRate)
+    public void SetSamplesPerStep(int sampleRate)
     {
         double secondsPerBeat = 60 / _bpm;
-        int totalSamples = (int)(secondsPerBeat * sampleRate);
-        return totalSamples;
+        _totalSamples = (int)(secondsPerBeat * sampleRate);
     }
 
-    public double[] RenderSequence(int sequenceLength)
+    public double[] RenderSequence()
     {
-        double[] totalWaveform = new double[sequenceLength];
+        double[] totalWaveform = new double[_totalSamples * _steps];
         foreach (Trigger trigger in _sequence)
         {
             totalWaveform = [];  //TODO
