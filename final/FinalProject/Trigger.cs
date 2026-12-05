@@ -4,9 +4,9 @@ public class Trigger
 {
     private List<Voice> _voices;
 
-    public Trigger(List<Voice> voices=[])
+    public Trigger()
     {
-        _voices = voices;
+        _voices = new List<Voice>();
     }
 
     public bool Playback()
@@ -28,11 +28,12 @@ public class Trigger
 
     public void AddVoice(Voice voice)
     {
-        _voices.Add(voice)
+        _voices.Add(voice);
     }
 
     public double[] Synthesize(int totalSamples)
     {
-
+        double[] placehold = new double[totalSamples];
+        return placehold;
     }
 }

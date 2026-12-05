@@ -1,16 +1,28 @@
 using System;
+using NAudio;
+using NAudio.Wave;
+using NAudio.Wave.Alsa;
 
 public class WavPlayer
 {
     private string _filePath;
-    private int _sampleRate;
-    private SoundPlayer _player;
+    private IWavePlayer _player;
 
-    public WavPlayer(string filePath, int sampleRate, SoundPlayer player)
+    public WavPlayer(string filePath)
     {
         _filePath = filePath;
-        _sampleRate = sampleRate;
-        _player = player;
+        if (OperatingSystem.IsLinux())
+        {
+            _player = new AlsaOut();
+        }
+        else if (OperatingSystem.IsWindows())
+        {
+            _player = new WaveOut();
+        }
+        else
+        {
+            throw new PlatformNotSupportedException("This program is only supported on Windows or Linux.");
+        }
     }
 
     public void SaveWav(double[] samples)
@@ -25,18 +37,6 @@ public class WavPlayer
 
     public void Stop()
     {
-        _player.Stop();
-    }
-
-    private byte[] ConvertToPCM(double[] samples)
-    {
-        byte[] placehold = new byte[]();
-        return placehold;
-    } 
-
-    private byte[] BuildWavHeader(int byteCount)
-    {
-        byte[] placehold = new byte[]();
-        return placehold;
+        
     }
 }
