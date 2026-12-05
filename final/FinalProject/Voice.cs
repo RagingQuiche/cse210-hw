@@ -24,4 +24,10 @@ public abstract class Voice
             _waveform = waveform;
         }
     }
+
+    public virtual double[] GenerateSamples(int totalSamples)
+    {
+        double[] placehold = new double[44100];
+        return placehold;                               //TODO
+    }
 }

@@ -17,4 +17,9 @@ public abstract class MelodicVoice : Voice
             _waveform = waveform;
         }
     }
+
+    public override double[] GenerateSamples(int totalSamples)
+    {
+        //TODO
+    }
 }

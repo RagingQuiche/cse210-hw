@@ -8,9 +8,16 @@ public class Sequencer
     private double _masterVolume;
     private Trigger[] _sequence;
 
-    public Sequencer(int bpm, int _steps=16, int _totalSamples=0, double masterVolume=1.0)
+    public Sequencer(int bpm, int steps=16, int totalSamples=44100, double masterVolume=1.0)
     {
-        _bpm = bpm;
+        if (bpm > 0)
+        {
+            _bpm = bpm;
+        }
+        else
+        {
+            _bpm = 1;
+        }
         _steps = steps;
         _totalSamples = totalSamples;
         _masterVolume = masterVolume;
@@ -19,7 +26,7 @@ public class Sequencer
 
     public void SetSamplesPerStep(int sampleRate)
     {
-        double secondsPerBeat = 60 / _bpm;
+        double secondsPerBeat = 60.0 / (double)_bpm;
         _totalSamples = (int)(secondsPerBeat * sampleRate);
     }
 
@@ -31,5 +38,15 @@ public class Sequencer
             totalWaveform = [];  //TODO
         }
         return totalWaveform;
+    }
+
+    public Trigger GetTrigger(int index)
+    {
+        return _voices[index];
+    }
+
+    public void EmptyTrigger(int index)
+    {
+        ///TODO
     }
 }

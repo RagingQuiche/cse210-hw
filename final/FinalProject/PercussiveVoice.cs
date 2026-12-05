@@ -15,4 +15,9 @@ public abstract class PercussiveVoice : Voice
             _waveform = waveform;
         }
     }
+
+    public override double[] GenerateSamples(int totalSamples)
+    {
+        //TODO
+    }
 }

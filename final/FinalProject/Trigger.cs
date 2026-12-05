@@ -34,6 +34,11 @@ public class Trigger
     public double[] Synthesize(int totalSamples)
     {
         double[] placehold = new double[totalSamples];
-        return placehold;
+        return placehold;                                       //TODO
+    }
+
+    public List<Voice> GetVoiceList()
+    {
+        return _voices;
     }
 }
