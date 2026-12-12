@@ -1,6 +1,6 @@
 using System;
 
-public abstract class PercussiveVoice : Voice
+public class PercussiveVoice : Voice
 {
     private double _dropoff;
     public PercussiveVoice(double dropoff, Envelope envelope, string name, double frequency, double volume, double[] waveform) : base (envelope, name, frequency, volume, waveform)

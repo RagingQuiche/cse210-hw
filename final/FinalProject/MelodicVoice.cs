@@ -1,6 +1,6 @@
 using System;
 
-public abstract class MelodicVoice : Voice
+public class MelodicVoice : Voice
 {
     private bool _heldNote;
     private bool _holdNote;

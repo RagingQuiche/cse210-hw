@@ -30,4 +30,54 @@ public abstract class Voice
         double[] placehold = new double[44100];
         return placehold;                               //TODO
     }
+
+    public string GetName()
+    {
+        return _name;
+    }
+
+    public double[] GetWaveform()
+    {
+        return _waveform;
+    }
+
+    public Envelope GetEnvelope()
+    {
+        return _envelope;
+    }
+
+    public double GetFrequency()
+    {
+        return _frequency;
+    }
+
+    public double GetVolume()
+    {
+        return _volume;
+    }
+
+    public void SetName(string name)
+    {
+        _name = name;
+    }
+
+    public void SetWaveform(double[] waveform)
+    {
+        _waveform = waveform;
+    }
+
+    public void SetEnvelope(Envelope envelope)
+    {
+        _envelope = envelope;
+    }
+
+    public void SetFrequency(double frequency)
+    {
+        _frequency = frequency;
+    }
+
+    public void SetVolume(double volume)
+    {
+        _volume = volume;
+    }
 }
