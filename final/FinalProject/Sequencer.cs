@@ -24,8 +24,9 @@ public class Sequencer
         _sequence = new Trigger[_steps];
     }
 
-    public void SetSamplesPerStep(int sampleRate)
+    public void SetSamplesPerStep()
     {
+        int sampleRate = Program.sampleRate;
         double secondsPerBeat = 60.0 / _bpm;
         _totalSamples = (int)(secondsPerBeat * sampleRate);
     }
@@ -33,10 +34,22 @@ public class Sequencer
     public double[] RenderSequence()
     {
         double[] totalWaveform = new double[_totalSamples * _steps];
-        foreach (Trigger trigger in _sequence)
+
+        for (int s = 0; s < _steps; s++)
         {
-            totalWaveform = [];  //TODO
+            Trigger trigger = _sequence[s];
+            if (trigger != null && trigger.Playback())
+            {
+                double[] stepSamples = trigger.Synthesize(_totalSamples);
+                int offset = s * _totalSamples;
+
+                for (int n = 0; n < _totalSamples; n++)
+                {
+                    totalWaveform[offset + n] = stepSamples[n] * _masterVolume;
+                }
+            }
         }
+
         return totalWaveform;
     }
 
@@ -47,12 +60,18 @@ public class Sequencer
 
     public void SetTrigger(int index, Trigger newTrigger)
     {
-        _sequence[index] = newTrigger;
+        if (index >= 0 && index <= _steps)
+        {
+            _sequence[index] = newTrigger;
+        }
     }
 
     public void EmptyTrigger(int index)
     {
-        ///TODO
+        if (index >= 0 && index <= _steps)
+        {
+            _sequence[index] = new Trigger();
+        }
     }
 
     public double GetBpm()
@@ -68,4 +87,27 @@ public class Sequencer
     {
         return _masterVolume;
     }
+
+    public void DisplaySequence()
+{
+    Console.WriteLine("Triggers:");
+    for (int i = 0; i < _sequence.Length; i++)
+    {
+        Trigger trigger = _sequence[i];
+        if (trigger == null || trigger.GetVoiceList().Count == 0)
+        {
+            Console.WriteLine($"{i + 1}. (Empty)");
+        }
+        else
+        {
+            List<Voice> voices = trigger.GetVoiceList();
+            string[] names = new string[voices.Count];
+            for (int v = 0; v < voices.Count; v++)
+            {
+                names[v] = voices[v].GetName();
+            }
+            Console.WriteLine($"{i + 1}. {string.Join(", ", names)}");
+        }
+    }
+}
 }

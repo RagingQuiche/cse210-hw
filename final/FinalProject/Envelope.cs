@@ -46,7 +46,14 @@ public class Envelope
         }
         else
         {
-            gain = _sustain * (1.0 - ((current - releaseTime) / _release));
+            if (_release != 0)
+            {
+                gain = _sustain * (1.0 - ((current - releaseTime) / _release));
+            }
+            else
+            {
+                gain = _sustain;
+            }
         }
         return gain;
     }

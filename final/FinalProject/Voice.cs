@@ -25,11 +25,7 @@ public abstract class Voice
         }
     }
 
-    public virtual double[] GenerateSamples(int totalSamples)
-    {
-        double[] placehold = new double[44100];
-        return placehold;                               //TODO
-    }
+    public abstract double[] GenerateSamples(int totalSamples);
 
     public string GetName()
     {
@@ -66,7 +62,7 @@ public abstract class Voice
         _waveform = waveform;
     }
 
-    public void SetEnvelope(Envelope envelope)
+    public virtual void SetEnvelope(Envelope envelope)
     {
         _envelope = envelope;
     }

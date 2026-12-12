@@ -7,10 +7,15 @@ public class WavPlayer
 {
     private string _filePath;
     private IWavePlayer _player;
+    private WaveFileReader _reader;
+    private int _sampleRate;
 
-    public WavPlayer(string filePath)
+    public WavPlayer(string filePath, int sampleRate = 44100)
     {
         _filePath = filePath;
+        _sampleRate = sampleRate;
+        _reader = null;
+
         if (OperatingSystem.IsLinux())
         {
             _player = new AlsaOut();
@@ -27,16 +32,44 @@ public class WavPlayer
 
     public void SaveWav(double[] samples)
     {
-        //TODO
+        Stop();
+
+        WaveFormat format = new WaveFormat(_sampleRate, 16, 1);
+        using (WaveFileWriter writer = new WaveFileWriter(_filePath, format))
+        {
+            for (int i = 0; i < samples.Length; i++)
+            {
+                double clamped = Math.Clamp(samples[i], -1.0, 1.0);
+                writer.WriteSample((float)clamped);
+            }
+        }
     }
 
     public void PlayWav()
     {
-        //TODO
+        Stop();
+
+        _reader = new WaveFileReader(_filePath);
+        _player.Init(_reader);
+        _player.Play();
     }
 
     public void Stop()
     {
-        ///TODO
+        if (_player != null)
+        {
+            _player.Stop();
+        }
+
+        if (_reader != null)
+        {
+            _reader.Dispose();
+            _reader = null;
+        }
+    }
+
+    public void SetFilePath(string filePath)
+    {
+        _filePath = filePath;
     }
 }
