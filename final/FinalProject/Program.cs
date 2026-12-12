@@ -203,7 +203,7 @@ class Program
                                     Console.WriteLine("(No voices on this step)");
                                 }
 
-                                Console.Write("1. Add Voice\n2. Edit Voice\n3. Remove Voice\n4. Clear All Voices on Step\n5. Back to Triggers\nChoice: ");
+                                Console.Write("\n1. Add Voice\n2. Edit Voice\n3. Remove Voice\n4. Clear All Voices on Step\n5. Back to Triggers\nChoice: ");
                                 string triggerMenuString = Console.ReadLine();
                                 int triggerMenuChoice = int.Parse(triggerMenuString);
 

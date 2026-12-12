@@ -15,14 +15,18 @@ public class WavPlayer
         _filePath = filePath;
         _sampleRate = sampleRate;
         _reader = null;
+        _player = CreatePlayer();
+    }
 
+    private IWavePlayer CreatePlayer()
+    {
         if (OperatingSystem.IsLinux())
         {
-            _player = new AlsaOut();
+            return new AlsaOut();
         }
         else if (OperatingSystem.IsWindows())
         {
-            _player = new WaveOut();
+            return new WaveOut();
         }
         else
         {
@@ -49,6 +53,7 @@ public class WavPlayer
     {
         Stop();
 
+        _player = CreatePlayer();
         _reader = new WaveFileReader(_filePath);
         _player.Init(_reader);
         _player.Play();
@@ -59,6 +64,8 @@ public class WavPlayer
         if (_player != null)
         {
             _player.Stop();
+            _player.Dispose();
+            _player = null;
         }
 
         if (_reader != null)
